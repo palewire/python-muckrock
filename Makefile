@@ -3,7 +3,7 @@
 UV ?= uv
 UV_PYTHON ?=
 PYTHON ?= python3
-PACKAGE ?= savepagenow
+PACKAGE ?= muckrock
 COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 # uv stops with "No environment file found" when UV_ENV_FILE names a file that
