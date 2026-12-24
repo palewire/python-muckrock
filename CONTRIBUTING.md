@@ -32,8 +32,9 @@ The tests in `tests/test_live.py` call the MuckRock API for real. They are
 marked `live` and are left out of `make test`, `make verify` and routine CI,
 because the service is sometimes slow or down. Run them on demand with
 `make test-live`, or start the "Live tests" workflow from the Actions tab. The
-test that reads a private request needs the `MUCKROCK_API_TOKEN` environment
-variable and skips itself without it.
+API answers every call without a token with an authentication error, so these
+tests need the `MUCKROCK_API_TOKEN` environment variable and skip themselves
+without it.
 
 ## Documentation
 

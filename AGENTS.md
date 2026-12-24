@@ -27,9 +27,9 @@ number by hand, and never create tags or releases without human approval.
 
 The tests in `tests/test_live.py` call the MuckRock API for real, so they are
 marked `live` and left out of `make test` and routine CI. Run them on demand with
-`make test-live` or the "Live tests" workflow (manual trigger). The test that
-reads a private request also needs `MUCKROCK_API_TOKEN`, and skips itself
-without it. The other tests use mocks. Never put a real token in a file or a
+`make test-live` or the "Live tests" workflow (manual trigger). MuckRock's API
+rejects calls without a token, so these tests need `MUCKROCK_API_TOKEN` and skip
+themselves without it. The other tests use mocks. Never put a real token in a file or a
 test.
 
 ## Development Workflow

@@ -7,7 +7,14 @@ import pytest
 from muckrock import MuckRock
 from muckrock.exceptions import ObjectNotFound
 
-pytestmark = pytest.mark.live
+# The API now answers "Authentication credentials were not provided" to every
+# call without a token, so each live test needs one.
+pytestmark = [
+    pytest.mark.live,
+    pytest.mark.skipif(
+        not os.getenv("MUCKROCK_API_TOKEN"), reason="MUCKROCK_API_TOKEN is not set"
+    ),
+]
 
 PRIVATE_REQUEST_ID = 67271
 
@@ -56,9 +63,6 @@ def test_foia_get(client: MuckRock):
         client.foia.get(999999999999999)
 
 
-@pytest.mark.skipif(
-    not os.getenv("MUCKROCK_API_TOKEN"), reason="MUCKROCK_API_TOKEN is not set"
-)
 def test_foia_get_private(client: MuckRock):
     obj = client.foia.get(PRIVATE_REQUEST_ID)
     assert obj["title"] == "@MayorOfLA Direct Messages"
